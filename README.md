@@ -35,6 +35,8 @@ Replace `dist/couple-portrait.webp` with your own image using the same filename.
 
 Run `npm test` to check JavaScript syntax and required assets. The project has no runtime dependencies. Font licenses are in `dist/*.txt`.
 
+Run `npm run test:browser` to verify the “Our life together” reveal on desktop, mobile and with reduced motion. The test uses Edge or Chrome. Set `CHROME_PATH` to the browser executable if needed.
+
 ## Edit the wedding poem
 
 The four verses and their English/Tamil versions are in dist/illumination.js. The arch and verse layout are styled in dist/reading-scroll.css.
