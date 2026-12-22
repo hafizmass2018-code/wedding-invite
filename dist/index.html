@@ -1,0 +1,222 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4e5d3"><meta name="description" content="A sample interactive Nikah invitation by Mohamed Mydeen."><title>Ayaan &amp; Zoya | Sample Nikah Invitation</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="countdown.css"><link rel="stylesheet" href="illumination.css"><link rel="stylesheet" href="reading-scroll.css"><link rel="stylesheet" href="cinema.css"><link rel="stylesheet" href="scroll-studio.css"><link rel="stylesheet" href="demo.css"><link rel="stylesheet" href="portrait.css"></head>
+<body>
+<div id="garden" aria-hidden="true"></div>
+<nav aria-label="Language"><button aria-pressed="true" lang="en">EN</button><button lang="ta" aria-pressed="false">தமிழ்</button></nav>
+<main>
+<section id="stage">
+<div class="engraving" aria-hidden="true"><img src="engraving.svg" alt=""></div>
+<div class="imprint" aria-hidden="true"><span class="monogram">A<span>&amp;</span>Z</span><small>• &nbsp; NIKAH DEMO &nbsp; •</small></div>
+<div class="demoNotice" data-demo-label>Sample invitation</div>
+<div id="wrap">
+<button id="env" aria-label="Tap the seal to open"><span id="back"></span><span id="pocket"></span><span id="lid"></span><span id="seal"><img alt="" src="seal.webp"></span></button>
+<button class="hint" id="tap"><span data-t="open"></span></button>
+</div>
+<div id="invitation" hidden>
+<article tabindex="-1">
+<div id="frame" aria-hidden="true"></div>
+<div class="inside">
+<div class="foilOrnament" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" aria-hidden="true" focusable="false"><circle cx="40" cy="40" r="32"/><circle cx="40" cy="40" r="28"/><path d="M40 8 48 24 64 16 56 32 72 40 56 48 64 64 48 56 40 72 32 56 16 64 24 48 8 40 24 32 16 16 32 24Z"/><path d="M40 20 45 35 60 40 45 45 40 60 35 45 20 40 35 35Z"/><circle cx="40" cy="40" r="3"/></svg></div>
+<p data-t="invite"></p>
+<div class="scratch"><h1 aria-hidden="true">Ayaan <i>&amp;</i> Zoya</h1><canvas aria-hidden="true" width="700" height="450"></canvas></div>
+<button id="skip" data-t="skip"></button>
+<div id="extra" hidden><div class="rule">✦</div><div id="summary"></div><p data-t="join"></p></div>
+</div></article>
+<a class="hint" href="#details" hidden data-t="scroll"></a>
+</div>
+</section>
+<section id="cinema" hidden aria-label="Cinematic invitation journey">
+<div class="cineViewport">
+<div class="cineAtmos" aria-hidden="true"></div>
+<div class="cineCopy">
+<div class="cineKicker"><span class="cineMark">A <i>&amp;</i> Z</span><span id="cineLabel">The invitation film</span></div>
+<div class="cineCaptions">
+<div class="cineCaption active" data-frame="0"><h2>From the seal</h2><p>A handcrafted invitation unfolds as you scroll.</p></div>
+<div class="cineCaption" data-frame="1"><h2>The unveiling</h2><p>The folds open, revealing the invitation within.</p></div>
+<div class="cineCaption" data-frame="2"><h2>Our Nikah</h2><p>Ayaan &amp; Zoya invite you to celebrate with their families.</p></div>
+</div>
+<div class="cineControls"><div class="cineSteps" role="group" aria-label="Animation chapters"><button data-cine-step="0" aria-label="From the seal"></button><button data-cine-step="1" aria-label="The unveiling"></button><button data-cine-step="2" aria-label="Our Nikah"></button></div><button id="cineSkip">Continue to details</button></div>
+</div>
+<div class="cineBay" aria-hidden="true">
+<div class="cineOrbit orbitOne"></div><div class="cineOrbit orbitTwo"></div>
+<div class="cineGround"></div>
+<div class="cineRig">
+<div class="cineBack cineLayer"></div>
+<div class="cineCard cineLayer"><div class="cineCardFrame"><div class="cineCrown"></div><div class="cineOrnament" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" aria-hidden="true" focusable="false"><circle cx="40" cy="40" r="32"/><circle cx="40" cy="40" r="28"/><path d="M40 8 48 24 64 16 56 32 72 40 56 48 64 64 48 56 40 72 32 56 16 64 24 48 8 40 24 32 16 16 32 24Z"/><path d="M40 20 45 35 60 40 45 45 40 60 35 45 20 40 35 35Z"/><circle cx="40" cy="40" r="3"/></svg></div><div class="cineNames">Ayaan <i>&amp;</i> Zoya</div><div class="cineDate">13 · 03 · 2027</div><div class="cineFoot">Chennai</div></div></div>
+<div class="cinePocket cineLayer">
+<svg viewBox="0 0 500 680" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+ <linearGradient id="cineFoil" x2=".9" y2="1"><stop stop-color="#865327"/><stop offset=".27" stop-color="#f2d497"/><stop offset=".57" stop-color="#bb8b48"/><stop offset=".8" stop-color="#ffe4a4"/><stop offset="1" stop-color="#a47336"/></linearGradient>
+ <pattern id="cineWeave" width="64" height="64" patternUnits="userSpaceOnUse">
+ <g fill="none" stroke="#efc789" stroke-width=".7">
+ <path d="M32 0L40 16L56 8L48 24L64 32L48 40L56 56L40 48L32 64L24 48L8 56L16 40L0 32L16 24L8 8L24 16Z M32 15L38 26L49 32L38 38L32 49L26 38L15 32L26 26Z"/>
+ <circle cx="32" cy="32" r="6"/>
+ </g></pattern>
+</defs>
+<path d="M0 0L250 347L500 0V680H0Z" fill="url(#cineWeave)" opacity=".16"/>
+<path d="M0 0L250 347L500 0M0 680L250 346L500 680" fill="none" stroke="#260916" stroke-width="5" opacity=".55"/>
+<path d="M0 0L250 347L500 0M0 680L250 346L500 680" fill="none" stroke="url(#cineFoil)" stroke-width="1.8"/>
+<path d="M20 68V660H480V68M27 81V652H473V81" fill="none" stroke="url(#cineFoil)" stroke-width="1.2" opacity=".85"/>
+<g transform="translate(250 510)" fill="none" stroke="url(#cineFoil)">
+ <circle r="37" stroke-width=".8"/><circle r="32" stroke-width=".8"/>
+ <g class="cineRosette"></g>
+</g>
+<text x="250" y="596" text-anchor="middle" fill="#f0d6a3" font-family="C,serif" font-size="35">Nikah Invitation</text>
+<text x="250" y="628" text-anchor="middle" fill="#e1bc80" font-family="Arial,sans-serif" font-size="11" letter-spacing="4">CHENNAI</text>
+</svg></div>
+<div class="cineFlap cineLayer">
+<svg viewBox="0 0 500 680" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 0H500L250 367Z" fill="url(#cineWeave)" opacity=".27"/>
+<path d="M2 2H498L250 365Z M20 12H480L250 350Z M32 21H468L250 338Z" stroke="url(#cineFoil)" stroke-width="1.8" fill="none"/>
+<g transform="translate(250 100) scale(1.4)" fill="none" stroke="url(#cineFoil)" opacity=".8"><g class="cineRosette"></g></g>
+</svg></div>
+<div class="cineSeal"><img src="seal.webp" alt=""></div>
+</div>
+</div>
+<div class="cineProgress" aria-hidden="true"><span></span></div>
+</div>
+</section>
+<div id="details" hidden>
+<section id="countdown" aria-labelledby="clockHeading">
+<div class="timepiece">
+<div class="dial" aria-hidden="true"></div>
+<small class="eyebrow" data-t="countdown"></small>
+<h2 id="clockHeading"></h2>
+<div class="flipClock" role="timer" aria-live="off"></div>
+<p class="target"></p>
+<div class="clockActions">
+<button class="expandClock" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 4H4V9M15 4H20V9M4 15V20H9M20 15V20H15"/></svg><span data-t="expand"></span></button>
+</div>
+</div>
+</section>
+<section id="readings" aria-labelledby="readingTitle" aria-describedby="readingInstructions">
+<div class="readingViewport">
+<div class="readingIntro"><small data-t="readingKicker"></small><h2 id="readingTitle" data-t="readingTitle"></h2><p data-t="readingIntro"></p></div>
+<div class="archScene" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Wedding poem">
+<div class="readingHalo" aria-hidden="true"></div>
+<div class="archArt" aria-hidden="true"></div>
+<div class="readingWash" aria-hidden="true"></div>
+<div class="archLight" aria-hidden="true"></div>
+<div class="readingText">
+<small class="readingType"></small><div class="readingSeal" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" aria-hidden="true" focusable="false"><circle cx="40" cy="40" r="32"/><circle cx="40" cy="40" r="28"/><path d="M40 8 48 24 64 16 56 32 72 40 56 48 64 64 48 56 40 72 32 56 16 64 24 48 8 40 24 32 16 16 32 24Z"/><path d="M40 20 45 35 60 40 45 45 40 60 35 45 20 40 35 35Z"/><circle cx="40" cy="40" r="3"/></svg></div>
+
+</div>
+</div>
+<div class="readingMobileExcerpt poemText" aria-live="polite" aria-atomic="true">
+ <p class="mobileTranslation"></p>
+</div>
+<div class="readingControls">
+<button id="prevReading" aria-label="Previous verse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+<div id="readingDots" role="group" aria-label="Choose verse"></div>
+<button id="nextReading" aria-label="Next verse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+</div>
+<div class="readingCue">
+ <span id="readingInstructions">Use the arrows or swipe to turn the verse</span>
+ <span class="readingTrack" aria-hidden="true"><span></span></span>
+ <span id="readingCount" aria-label="Reading position"></span>
+</div>
+</div>
+</section>
+<section class="journey">
+<div class="sticky">
+<small data-t="bism"></small>
+<h2 data-t="promise"></h2>
+<div id="scene" aria-hidden="true"></div>
+<div class="foilOrnament" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" aria-hidden="true" focusable="false"><circle cx="40" cy="40" r="32"/><circle cx="40" cy="40" r="28"/><path d="M40 8 48 24 64 16 56 32 72 40 56 48 64 64 48 56 40 72 32 56 16 64 24 48 8 40 24 32 16 16 32 24Z"/><path d="M40 20 45 35 60 40 45 45 40 60 35 45 20 40 35 35Z"/><circle cx="40" cy="40" r="3"/></svg></div>
+<p data-t="verse"></p><small data-t="ref"></small>
+</div></section>
+<section class="family panel">
+<small data-t="family"></small><div class="rule">✦</div>
+<div class="familyBookStage" data-depth="book">
+ <div class="bookLight" aria-hidden="true"></div>
+ <div class="familyBook">
+  <div class="bookLeaf leafLeft"><div class="leafEtching" aria-hidden="true"></div><h3>Ayaan</h3><div id="groom"></div></div>
+  <div class="bookLeaf leafRight"><div class="leafEtching" aria-hidden="true"></div><h3>Zoya</h3><div id="bride"></div></div>
+  <span class="bookJoin" aria-hidden="true">&amp;</span>
+ </div>
+</div>
+<p data-t="familyText"></p>
+</section>
+<section class="portraitChapter" aria-labelledby="portraitTitle">
+ <div class="portraitStage">
+  <div class="portraitHeading">
+   <small data-t="portraitKicker"></small>
+   <h2 id="portraitTitle" data-t="portraitTitle"></h2>
+  </div>
+  <figure class="portraitPrint">
+   <div class="portraitRig">
+    <div class="portraitFrame">
+     <div class="portraitWindow">
+      <img id="couplePhoto" src="couple-portrait.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Sample portrait of a South Indian Muslim bride and groom in traditional wedding attire">
+      <div class="portraitLight" aria-hidden="true"></div>
+     </div>
+    </div>
+   </div>
+   <figcaption>
+    <span class="portraitNames">Ayaan <i>&amp;</i> Zoya</span>
+    <span class="portraitNote" data-t="portraitNote"></span>
+   </figcaption>
+  </figure>
+ </div>
+</section>
+<section class="date" hidden>
+<small data-t="date"></small><h2 data-t="secret"></h2>
+<div class="scratch"><div id="dateText" aria-hidden="true"></div><canvas aria-hidden="true" width="700" height="450"></canvas></div>
+<button id="skipDate" data-t="skip"></button>
+<div id="counter" hidden><a class="pill" target="_blank" rel="noopener" id="cal" data-t="calendar"></a></div></section>
+<section class="panel" id="venue">
+<small data-t="ceremony"></small><h2 data-t="bism"></h2>
+<div class="rule">✦</div>
+<div class="venueRelief" data-depth="venue" aria-hidden="true">
+ <div class="venueWorld">
+  <div class="venueMap"></div><div class="venuePulse"></div>
+  <svg class="venueMarker" viewBox="0 0 100 128">
+   <defs>
+    <linearGradient id="pinGold" x2=".9" y2="1"><stop stop-color="#fff0be"/><stop offset=".28" stop-color="#e4bd75"/><stop offset=".58" stop-color="#a97638"/><stop offset=".8" stop-color="#f6d790"/><stop offset="1" stop-color="#a16b2c"/></linearGradient>
+    <radialGradient id="pinGem"><stop stop-color="#9b4052"/><stop offset=".6" stop-color="#6c172c"/><stop offset="1" stop-color="#380c1b"/></radialGradient>
+   </defs>
+   <path d="M54 5C27 5 12 24 12 46c0 27 31 56 42 77 11-21 42-50 42-77C96 24 81 5 54 5Z" fill="#855525"/>
+   <path d="M49 3C23 3 6 23 6 45c0 26 31 56 43 75 12-19 43-49 43-75C92 23 75 3 49 3Z" fill="url(#pinGold)" stroke="#f5db9d" stroke-width="1.5"/>
+   <path d="M49 11c-21 0-35 15-35 34 0 20 24 45 35 63 11-18 35-43 35-63 0-19-14-34-35-34Z" fill="none" stroke="#9c713a" stroke-width="1"/>
+   <circle cx="49" cy="44" r="21" fill="#8e602a"/><circle cx="49" cy="42" r="18" fill="url(#pinGem)" stroke="#ffe1a0" stroke-width="2"/>
+   <path d="m49 29 3.4 9.2 9.6 3.8-9.6 3.7L49 55l-3.5-9.3L36 42l9.5-3.8Z" fill="url(#pinGold)"/>
+  </svg>
+ </div>
+</div>
+<div id="year"></div><p id="time"></p><svg class="pin" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><p id="where"></p><p id="lunch"></p>
+<div id="directions" hidden><a class="pill" target="_blank" rel="noopener" id="map" data-t="map"></a><div id="qr" role="img" aria-labelledby="qrHint"></div><p id="qrHint" data-t="scan"></p></div>
+</section>
+<section id="prayers">
+<small data-t="special"></small>
+<h2 data-t="choose"></h2>
+<div class="branches" role="group" aria-labelledby="intention">
+<button data-kind="peace" aria-pressed="true"><span data-t="peace"></span></button>
+<button data-kind="mercy" aria-pressed="false"><span data-t="mercy"></span></button>
+<button data-kind="barakah" aria-pressed="false"><span data-t="barakah"></span></button>
+</div>
+<p id="intention" aria-live="polite"></p>
+<button id="copyPrayer" data-t="copy"></button>
+</section>
+<section id="dua">
+<div class="duaHalo" aria-hidden="true"></div>
+<small data-t="dua"></small>
+<div class="foilOrnament" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" aria-hidden="true" focusable="false"><circle cx="40" cy="40" r="32"/><circle cx="40" cy="40" r="28"/><path d="M40 8 48 24 64 16 56 32 72 40 56 48 64 64 48 56 40 72 32 56 16 64 24 48 8 40 24 32 16 16 32 24Z"/><path d="M40 20 45 35 60 40 45 45 40 60 35 45 20 40 35 35Z"/><circle cx="40" cy="40" r="3"/></svg></div>
+<p data-t="blessing"></p><button class="pill" id="ameen" data-t="say"></button>
+<div id="gift" hidden><div class="rule">✦</div><p data-t="thanks"></p>
+<a download="Ayaan-Zoya-Dua.png" id="saveDua"><img id="cardImage" alt="Ayaan &amp; Zoya"><span data-t="save"></span> ↓</a></div>
+</section>
+<section id="souvenir">
+<small data-t="paper"></small>
+<h2 data-t="personal"></h2>
+<div class="preview"><img id="portrait" alt="Ayaan &amp; Zoya"></div>
+<label for="recipient" data-t="guest"></label>
+<input id="recipient" autocomplete="off" maxlength="42" type="text" dir="auto">
+<p data-t="privacy"></p>
+<a class="pill" id="downloadInvite" download="Ayaan-Zoya-Nikah.png" data-t="download"></a>
+<button class="pill" id="fileShare" hidden data-t="fileShare"></button>
+<div role="status" id="message"></div>
+</section>
+<footer id="ending"><div class="rule">✦</div><small data-t="love"></small><h3>Ayaan &amp; Zoya</h3>
+<a class="pill" id="wa" target="_blank" rel="noopener" data-t="share"></a><br><button id="again" data-t="again"></button><p class="demoFooter">Sample invitation · Demo only</p><div class="credit"><span>Designed by</span> <strong>Mohamed Mydeen</strong></div></footer>
+</div></main>
+<dialog id="clockDialog" aria-labelledby="largeTitle"><button id="closeClock" autofocus>×</button><div id="wideFace"></div></dialog>
+<script src="art.js"></script><script src="qr.js"></script><script src="invite.js"></script><script src="signature.js"></script><script src="motion.js"></script><script src="countdown.js"></script><script src="illumination.js"></script><script src="cinema.js"></script><script src="scroll-studio.js"></script><script src="portrait.js"></script></body></html>

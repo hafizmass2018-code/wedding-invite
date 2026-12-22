@@ -1,0 +1,96 @@
+/* Scroll-linked paper, map and keepsake scenes. All decoration is non-interactive. */
+.familyBookStage,.venueRelief{position:relative;isolation:isolate;overflow:hidden;perspective:1100px}
+.familyBookStage{
+ margin:24px auto 20px;padding:clamp(22px,5vw,48px) 4%;
+ background:radial-gradient(ellipse at 50% 38%,#7c293c,#4a1022 56%,#310b17);
+ border:1px solid #bc8b4c;border-radius:10px;
+}
+.bookLight{
+ position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse at var(--light-x,50%) 35%,#f5c67e48,transparent 54%);
+}
+.familyBook{
+ width:min(88%,470px);aspect-ratio:1.75;position:relative;margin:auto;
+ display:flex;transform-style:preserve-3d;
+ transform:rotateX(var(--book-pitch,0deg)) rotateY(var(--book-yaw,0deg));
+}
+.bookLeaf{
+ width:50%;height:100%;position:relative;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:5%;
+ background:linear-gradient(135deg,#fff8e8,#f2dfb9 72%,#ddbd83);
+ color:#651b2b;backface-visibility:hidden;isolation:isolate;
+ box-shadow:0 3px 0 #ac7843,0 5px 0 #f2d6a0,0 8px 0 #986638,0 17px 28px #1b06118c;
+}
+.leafLeft{transform-origin:right center;transform:rotateY(var(--left-fold,-3deg));border-radius:5px 0 0 5px}
+.leafRight{transform-origin:left center;transform:rotateY(var(--right-fold,3deg));border-radius:0 5px 5px 0;background:linear-gradient(225deg,#fff9ed,#f4e3c1 75%,#d6b77d)}
+.bookLeaf:after{
+ content:"";position:absolute;inset:6%;border:1px solid #ad7c38;outline:1px solid #ad7c385c;outline-offset:3px;pointer-events:none
+}
+.leafEtching{
+ position:absolute;inset:6% 5% auto;height:46%;z-index:-1;opacity:.48;
+ background:url(engraving.svg) center 38%/min(74%,150px) auto no-repeat;
+}
+.bookLeaf h3,#details .bookLeaf h3{
+ font:normal clamp(27px,5.3vw,53px)/1.12 S,C,serif;padding:0;margin:16% 0 0;
+}
+.bookJoin{
+ position:absolute;left:50%;top:50%;transform:translate3d(-50%,-50%,16px);
+ font:italic clamp(16px,3vw,28px)/1 C,serif;color:#9c682d;
+ background:#f6e6c6;border:1px solid #b38a52;border-radius:50%;width:1.65em;height:1.65em;
+ display:grid;place-items:center;box-shadow:0 3px 8px #5122114d
+}
+.venueRelief{
+ width:min(100%,470px);aspect-ratio:1.55;margin:22px auto;
+ background:radial-gradient(ellipse at var(--light-x,50%) 35%,#854058,#4b1024 56%,#300b17);
+ border:1px solid #bd9155;border-radius:12px;
+}
+.venueRelief:after{
+ content:"";position:absolute;inset:8px;border:1px solid #dbb47666;border-radius:7px;pointer-events:none
+}
+.venueWorld{position:absolute;inset:0;transform-style:preserve-3d}
+.venueMap{
+ position:absolute;left:50%;top:61%;width:76%;aspect-ratio:500/340;
+ background:url(venue-map.svg) center/100% 100% no-repeat;
+ transform:translate(-50%,-50%) rotateX(53deg) rotateZ(var(--map-turn,-22deg));
+ box-shadow:0 7px 0 #8c6437,0 12px 0 #55381e,0 22px 28px #1d0714b0;
+}
+.venuePulse{
+ position:absolute;left:50%;top:63%;width:21%;aspect-ratio:1;border:2px solid #f6d58c;
+ border-radius:50%;transform:translate(-50%,-50%) rotateX(53deg);box-shadow:0 0 15px #ffe2a38c;
+}
+.venueMarker{
+ position:absolute;left:50%;top:47%;width:clamp(39px,12%,62px);height:auto;
+ transform:translate3d(-50%,calc(-50% + var(--pin-lift,0px)),60px) rotateY(var(--pin-turn,0deg));
+ filter:drop-shadow(3px 8px 5px #20081392);overflow:visible;
+}
+/* Other sections receive a small amount of depth as they enter the viewport. */
+#countdown .dial,#details .journey #scene,#souvenir .preview{
+ transform:perspective(1000px) rotateX(var(--depth-x,0deg)) rotateY(var(--depth-y,0deg));
+}
+#details .journey #scene{filter:drop-shadow(0 15px 15px #19051062)}
+#souvenir .preview{
+ transform:perspective(1000px) rotateX(var(--depth-x,0deg)) rotateY(var(--depth-y,0deg)) rotateZ(var(--depth-z,-2deg));
+}
+#dua{position:relative;isolation:isolate}
+.duaHalo{
+ position:absolute;z-index:-1;left:50%;top:43%;width:min(80%,340px);aspect-ratio:1;pointer-events:none;
+ transform:translate(-50%,-50%) rotate(var(--halo-angle,0deg));
+ background:url(engraving.svg) center/contain no-repeat;opacity:.18;
+ mask-image:radial-gradient(ellipse,#000 38%,transparent 71%);
+}
+#prayers .branches button{transform:rotateY(var(--depth-y,0deg))}
+#ending .credit strong{display:inline-block;transform:perspective(800px) rotateY(var(--depth-y,0deg))}
+@media(max-width:540px){
+ .familyBookStage{padding:24px 3%;margin:17px auto 13px}
+ .familyBook{width:92%;aspect-ratio:1.65}
+ .bookLeaf h3,#details .bookLeaf h3{font-size:clamp(24px,7.5vw,39px)}
+ .venueRelief{aspect-ratio:1.43;margin:16px auto}
+ .venueMap{width:80%}
+}
+@media(prefers-reduced-motion:reduce){
+ .familyBook,.bookLeaf,.venueMap,.venueMarker,.duaHalo,#countdown .dial,#details .journey #scene,#souvenir .preview,#prayers .branches button,#ending .credit strong{transform:none}
+ .leafLeft,.leafRight{transform:none}
+ .venueMap{transform:translate(-50%,-50%) rotateX(53deg) rotateZ(-22deg)}
+ .venueMarker{transform:translate(-50%,-50%)}
+ .duaHalo{transform:translate(-50%,-50%)}
+}

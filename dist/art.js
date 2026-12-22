@@ -1,0 +1,39 @@
+const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s),many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),svg=(box,content,cl='')=>`<svg class="${cl}" viewBox="0 0 ${box}">${content}</svg>`,use=(id,x,y,s=1,r=0)=>`<use href="#${id}" transform="translate(${x} ${y}) rotate(${r}) scale(${s})"/>`
+const sides=body=>body+'<g transform="translate(500 0) scale(-1 1)">'+body+'</g>'
+const gold='url(#gold)',defs=`<svg style="position:absolute;width:0;height:0"><defs>
+${Object.entries({gold:['a26b22','ffe5a1','bb8b3d','fff0bb','cda353','8e5e1b','fcd992'],topFold:['91293b','76192b','530f20'],green:['74182b','470d1b','640f23'],leaf:['283d26','99a67b','415936'],white:['ae9069','fff1d8','fffef7','e8d9bc'],silk:['cfb78c','ffffef','e4d6b9','fff9ea'],ink:['531121','78192c','500d1c']}).map(([id,colors])=>`<linearGradient id="${id}" x2=".92" y2=".4">${colors.map((v,i)=>`<stop offset="${i/(colors.length-1)}" stop-color="#${v}"/>`).join('')}</linearGradient>`).join('')}
+<radialGradient id="jewel" cx=".44" cy=".26" r=".7"><stop stop-color="#118459"/><stop offset=".58" stop-color="#034730"/><stop offset="1" stop-color="#001d13"/></radialGradient>
+<radialGradient id="light"><stop stop-color="#fffee3"/><stop offset=".55" stop-color="#ffcd61"/><stop offset="1" stop-color="#ba7020"/></radialGradient>
+<g id="bloom">${many(4,j=>`<g transform="scale(${.74**j}) rotate(${j*27})">${many(9,i=>`<path transform="rotate(${40*i})" d="M0 0Q-38 -53 -14 -62Q1 -76 16 -62Q37 -52 0 0" fill="url(#white)" stroke="#d2b996" stroke-width=".48"/>`)}</g>`)}<circle r="10" fill="${gold}"/>${many(16,i=>`<circle cy="-10" r="2" fill="#c59035" transform="rotate(${i*22.5})"/>`)}</g>
+<g id="spray"><path d="M0 0Q16 -80 0 -186" stroke="url(#leaf)" stroke-width="2" fill="none"/>${many(10,i=>`<g transform="translate(${7*Math.sin(i*.33)} ${-i*17}) rotate(${i%2?-48:52})"><path d="M0 0Q-27 -38 0 -82Q22 -37 0 0" fill="url(#leaf)"/><path d="M0 0V-78" stroke="#ded39c" opacity=".7"/></g>`)}</g>
+<g id="flowers">${[-23,4,26,47,68,91].map((v,i)=>use('spray',40,285,.85+i%2*.29,v)).join('')}${[[142,175,.65],[67,130,.53],[208,252,.67],[25,199,.88],[115,269,1.24],[37,304,1],[195,192,.3],[243,230,.24],[92,77,.26],[34,86,.25],[261,287,.37],[146,124,.22],[65,207,.47],[179,295,.47]].map((p,i)=>use('bloom',...p,i*17)).join('')}${many(22,i=>`<circle cx="${10+Math.random()*290}" cy="${30+Math.random()*265}" r="${1+Math.random()*3}" fill="#fffbe5"/>`)}</g>
+<g id="twig" fill="${gold}"><path d="M0 0Q35 -60 10 -156" stroke="${gold}" fill="none" stroke-width="1.5"/>${many(13,i=>`<path transform="translate(${5+Math.sin(i*.195)*14} ${-10-i*11}) rotate(${i%2?49:-53})" d="M0 0Q-10 -14 0 -26Q8 -11 0 0"/>`)}${[[-3,-102],[34,-67],[10,-158]].map(p=>use('bloom',...p,.12)).join('')}</g>
+<g id="corner">${[6,46,84].map((r,i)=>use('twig',10,190,i===1?.72:1,r)).join('')}<path d="M6 30Q85 48 171 188M19 23Q102 31 121 127T21 175" stroke="${gold}" fill="none"/>${use('twig',68,66,.55,102)}${use('bloom',27,170,.26)}${use('bloom',87,114,.15)}</g>
+<g id="lantern" stroke="${gold}" stroke-width="2" fill="${gold}"><path d="M50 0V83" stroke="#dbb368"/><circle cx="50" cy="88" r="6" fill="none"/><path d="M20 127Q20 112 50 93Q80 112 80 127L86 132H14Z"/><path d="M20 134H80L85 215H15Z" fill="url(#light)" style="filter:drop-shadow(0 0 23px #ffbf4d)"/><path d="M33 134L29 215M67 134L71 215M50 137V211" stroke-width="3"/><path d="M12 214H88V221L75 224Q63 249 50 250Q37 249 25 224L12 221ZM50 250V273"/><path d="M50 261L55 271L50 280L45 271Z"/></g>
+<g id="mosque" fill="${gold}"><path d="M-39 0V-38C-54 -75 -11 -71 0 -100C11 -71 54 -75 39 -38V0Z"/>${[-1,1].map(d=>`<g transform="scale(${d} 1)"><path d="M46 0V-24Q39 -44 64 -62Q87 -44 82 -24V0M98 0V-74L92 -87H96V-99Q90 -110 105 -131Q120 -110 114 -99V-87H118L112 -74V0"/></g>`).join('')}</g>
+</defs></svg>`
+$('#garden').innerHTML=defs
+const lace=many(16,i=>`<g transform="rotate(${22.5*i})"><path d="M0 0C-6 -33 -48 -57 0 -105C48 -57 6 -33 0 0M0 -24Q-24 -70 0 -90Q24 -70 0 -24M0 -63L-8 -78L0 -101L8 -78Z"/><circle cy="-112" r="2"/></g>`)
+const filigree=`<g stroke="url(#gold)" stroke-width="1.1" fill="none">${lace}</g>`
+const corners=[0,500].map(x=>`<g transform="translate(${x} 680) scale(${x?-1:1} -1)"><path d="M18 151V18H151M25 103V25H103" stroke="${gold}" fill="none"/><g transform="translate(25 25) scale(.72)">${filigree}</g></g>`).join('')
+$('#back').innerHTML=svg('500 680','<rect width="500" height="680" rx="4" fill="#340e18"/>')
+$('#pocket').innerHTML=svg('500 680',`<defs><clipPath id="cut"><rect x="25" y="25" width="450" height="630"/></clipPath></defs>
+<path d="M0 0L250 350L500 0V680H0Z" fill="url(#green)" stroke="#bc8162"/>
+<path d="M0 680L246 329Q250 323 254 329L500 680" fill="url(#ink)" stroke="#4c0d1d" stroke-width="2"/>
+<path d="M0 678L250 325L500 678" fill="none" stroke="#dfad7c" opacity=".46"/>
+<g clip-path="url(#cut)">${corners}</g>
+<path d="M18 54V662H482V54" fill="none" stroke="${gold}" opacity=".82"/>
+<text x="250" y="531" text-anchor="middle" font-family="S" font-size="55" fill="#ffe3b1">Nikah Invitation</text>
+<text x="250" y="576" text-anchor="middle" font-family="Arial" font-size="12" letter-spacing="4.6" fill="#f2d8aa">CHENNAI  ·  13.03.2027</text>`)
+$('#lid').innerHTML=svg('500 680',`<defs><clipPath id="fold"><path d="M0 0H500L261 354Q250 370 239 354Z"/></clipPath></defs><g clip-path="url(#fold)"><rect width="500" height="385" fill="url(#topFold)"/><path d="M0 0H500L261 354Q250 370 239 354Z" stroke="${gold}" stroke-width="5" fill="none"/>
+<path d="M20 11H480L250 349Z" stroke="${gold}" fill="none"/>
+<g transform="translate(250 0) scale(.94)" opacity=".72">${filigree}</g>
+<g transform="translate(250 165)" fill="none" stroke="#ffe2ab" stroke-width="1.6"><circle r="22"/><path d="M0 -24 6 -8 22 -16 14 0 22 16 6 8 0 24 -6 8 -22 16 -14 0 -22 -16 -6 -8Z"/><circle r="4"/></g>
+<path d="M215 202H285M250 197L255 202L250 207L245 202Z" fill="${gold}" stroke="${gold}"/></g>`)
+$('#frame').innerHTML=svg('500 735',`<rect width="500" height="735" fill="#fff8ec"/><path d="M12 12H488V723H12Z M18 18H482V717H18Z" fill="none" stroke="${gold}" stroke-width="1.6"/>
+<g transform="translate(250 96) scale(.47)">${filigree}</g>
+<path d="M54 654V237Q54 176 120 153Q202 128 250 96Q298 128 380 153Q446 176 446 237V654" fill="none" stroke="#b78957" opacity=".68"/>
+<g clip-path="url(#cardCut)"><defs><clipPath id="cardCut"><rect x="18" y="18" width="464" height="699"/></clipPath></defs><g transform="translate(0 54)" opacity=".6">${corners}</g></g>
+${use('mosque',250,692,.38)}`)
+$('#scene').innerHTML=svg('500 385',`<defs><clipPath id="arch"><path d="M45 372V176Q45 75 250 9Q455 75 455 176V372Z"/></clipPath></defs><g clip-path="url(#arch)"><rect width="500" height="380" fill="url(#white)"/><circle cx="260" cy="176" r="94" fill="#fffbee"/>${use('mosque',250,328,1.3)}${sides(use('lantern',151,6,.37)+use('spray',57,390,.93,23)+use('bloom',86,273,.34))}<g id="him"><path fill="#835438" d="M195 95Q155 112 179 169L175 183H220L222 157L227 118Z"/><path d="M167 132Q172 170 194 171L215 159L220 129Z" fill="#281c14"/><path d="M163 129V100Q189 87 226 102V131Q189 118 163 129" fill="url(#silk)" stroke="#ba9452"/><path d="M105 390L129 211Q132 196 174 183V170Q202 179 220 168V183L256 205L273 390Z" fill="url(#ink)" stroke="#c2a369"/><path d="M130 218Q155 260 147 375M174 183Q191 193 222 181" stroke="#b4a171" fill="none"/></g>
+<g id="her"><path d="M248 236Q222 214 241 171Q259 139 289 151Q326 157 321 223Q384 307 395 390H188Q190 318 248 236" fill="url(#silk)" stroke="${gold}" stroke-width="3"/><path d="M243 185Q300 97 326 270L355 390M241 209Q248 271 221 364Q301 319 321 218M251 234Q283 280 313 376" stroke="${gold}" stroke-width="2" fill="none"/>${many(11,i=>use('bloom',245+i*7,174-16*Math.sin(i*.35)+i*2,.12))}${use('twig',335,365,.56,-14)}</g></g><path d="M45 372V176Q45 75 250 9Q455 75 455 176V372Z" fill="none" stroke="${gold}" stroke-width="4"/>${sides(use('flowers',15,247,.43))}`)

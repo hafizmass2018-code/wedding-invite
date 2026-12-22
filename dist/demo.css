@@ -1,0 +1,30 @@
+.demoNotice{
+ position:absolute;top:20px;left:50%;transform:translateX(-50%);z-index:3;
+ padding:5px 11px;border:1px solid #a4783c80;border-radius:20px;
+ background:#fff4dfcf;color:#6d3529;font:600 11px/1.4 Arial,T,sans-serif;
+ letter-spacing:.08em;pointer-events:none;white-space:nowrap
+}
+.demoFooter{font:13px/1.5 Arial,T,sans-serif;color:#edce99;margin:12px auto}
+#details .bookLeaf #groom,#details .bookLeaf #bride{
+ font:clamp(12px,2vw,17px)/1.3 C,T,serif;text-align:center;padding:0 9%;margin:0 0 7%
+}
+#venue #lunch{font-size:18px;margin:8px auto 14px}
+@media(max-width:720px), (pointer:coarse){
+ #cinema{height:195svh}
+ #details>*:not(.journey){transition:opacity .35s ease,transform .35s ease;transform:translateY(10px)}
+ #details>.in:not(.journey){transform:none}
+ #details #readings{transform:none}
+ .cineRig{will-change:auto}
+ #details .journey #scene,#souvenir .preview{transform:none;filter:none}
+ #prayers .branches button,#ending .credit strong{transform:none}
+ .familyBook{transform:none}
+ .leafLeft{transform:rotateY(-3deg)}.leafRight{transform:rotateY(3deg)}
+}
+@media(max-width:540px){
+ .demoNotice{top:50px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .demoNotice{transform:translateX(-50%)}
+ #details>*:not(.journey){transition:none;transform:none}
+}
+@media(prefers-reduced-motion:reduce){#cinema{height:auto}}
