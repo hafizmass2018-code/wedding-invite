@@ -161,7 +161,7 @@ all('canvas').forEach((el,i)=>{
   if(i){$('#counter').hidden=false;return}
   document.title='Ayaan & Zoya | Sample Nikah Invitation'
   $('article').classList.add('revealed');$('#extra').hidden=false
-  $('#details').hidden=false;$('.hint[href]').hidden=false;motion()
+  $('#details').hidden=false;$('.hint[href]').hidden=false
  }
  function scratch(e){
   if(el.done)return
@@ -211,18 +211,6 @@ $('#again').onclick=()=>{
  all('canvas').forEach(el=>{el.done=false;el.style='';el.dispatchEvent(new Event('scratchreset'));el.previousElementSibling.setAttribute('aria-hidden','true')})
  $('#skip').hidden=$('#skipDate').hidden=false;render()
 }
-let journeyVisible=false,motionFrame=0
-const journeyObserver=new IntersectionObserver(([entry])=>{journeyVisible=entry.isIntersecting},{rootMargin:'80px'})
-journeyObserver.observe($('.journey'))
-function motion(){
- if(motionFrame||$('#details').hidden||!journeyVisible||reduced||matchMedia('(pointer:coarse)').matches)return
- motionFrame=requestAnimationFrame(()=>{
-  motionFrame=0
-  const r=$('.journey').getBoundingClientRect(),gap=Math.max(0,Math.min(1,(r.top+innerHeight*.56)/innerHeight))*100
-  $('#him').setAttribute('transform','translate('+(-gap)+' 0)');$('#her').setAttribute('transform','translate('+gap+' 0)')
- })
-}
-window.addEventListener('scroll',motion,{passive:true})
 const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}))
 all('#details>*').forEach(el=>obs.observe(el))
 $('.hint[href]').onclick=e=>{e.preventDefault();$('#details').scrollIntoView({behavior:reduced?'instant':'smooth'})}
