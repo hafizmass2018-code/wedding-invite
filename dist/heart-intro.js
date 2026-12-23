@@ -14,7 +14,7 @@
     timers.forEach(clearTimeout);
     timers = [];
   }
-  function finish() {
+  function finish(playGift = false) {
     const moveFocus = opening;
     clearTimers();
     clearTimeout(window.heartIntroWatchdog);
@@ -22,12 +22,16 @@
     if (images.every(img => img.complete && img.naturalWidth > 0)) {
       intro?.classList.remove('heart-image-loading');
     }
-    window.invitationEntry?.show();
     root.classList.remove('intro-active', 'intro-opening', 'intro-exit');
     intro?.setAttribute('aria-hidden', 'true');
     main?.removeAttribute('inert');
     controls?.removeAttribute('inert');
-    if (moveFocus) document.querySelector('#invitation article')?.focus({preventScroll: true});
+    if (playGift && window.invitationEntry?.openGift) {
+      window.invitationEntry.openGift().catch(() => window.invitationEntry.show());
+    } else {
+      window.invitationEntry?.show();
+      if (moveFocus) document.querySelector('#invitation article')?.focus({preventScroll: true});
+    }
   }
   function present(replay = false) {
     clearTimers();
@@ -56,12 +60,11 @@
     opening = true;
     heart.disabled = true;
     window.inviteSound?.heartOpen();
-    window.invitationEntry.show();
     root.classList.add('intro-opening');
     // Reduced motion still requires the visitor to activate the heart.
     if (motion.matches || document.hidden) { finish(); return; }
     timers.push(setTimeout(() => root.classList.add('intro-exit'), 1050));
-    timers.push(setTimeout(finish, 1550));
+    timers.push(setTimeout(() => finish(true), 1550));
   }
   if (intro) {
     intro.classList.add('heart-image-loading');
@@ -89,7 +92,7 @@
   });
   motion.addEventListener('change', () => { if (motion.matches && opening) finish(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden && opening) finish(); });
-  window.heartIntro = {replay: () => present(true), skip: finish};
+  window.heartIntro = {replay: () => present(true), skip: () => finish()};
 
   // A direct section link is an explicit request to visit that section.
   let target = null;

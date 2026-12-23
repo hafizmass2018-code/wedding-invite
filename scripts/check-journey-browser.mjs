@@ -132,7 +132,9 @@ try {
       await wait(350);
       await screenshot('390-heart-opening');
     }
-    await until(() => evaluate(`!document.documentElement.classList.contains('intro-active') && !document.querySelector('#invitation').hidden`), 'invitation card');
+    await until(() => evaluate(`document.querySelector('#stage').classList.contains('opening')`), 'gift opening');
+    if (width === 390) await screenshot('390-gift-opening');
+    await until(() => evaluate(`!document.documentElement.classList.contains('intro-active') && !document.querySelector('#stage').classList.contains('opening') && document.querySelector('#wrap').hidden && !document.querySelector('#invitation').hidden`), 'invitation card');
     if (width === 390) await screenshot('390-first-foil');
     assert.equal(await evaluate(`!document.querySelector('canvas').done && !document.querySelector('#skip').hidden && document.querySelector('#details').hidden`), true, 'First foil waits for scratch');
     assert.equal(await evaluate(`document.documentElement.scrollWidth <= innerWidth && document.querySelector('#heartIntro img').naturalWidth > 0`), true);

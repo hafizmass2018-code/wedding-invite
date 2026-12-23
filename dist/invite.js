@@ -211,6 +211,7 @@ function resetFoils(){
  })
 }
 window.invitationEntry={
+ openGift(){return openCard()},
  show(){
   opened=true
   $('#stage').classList.remove('opening')
