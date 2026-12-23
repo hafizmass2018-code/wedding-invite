@@ -58,6 +58,7 @@
   const next = (n + verses.length) % verses.length;
   const changed = next !== index;
   index = next;
+  if (changed && direction) window.inviteSound?.page();
   if (changed || !halo.firstElementChild) {
    section.style.setProperty('--reading-accent', accents[index]);
    section.style.setProperty('--reading-light', accents[index] + '55');

@@ -15,7 +15,7 @@
   [['The unveiling','அழைப்பிதழ் திறப்பு'],['The folds open, revealing the invitation within.','மடிப்புகள் திறந்து அழைப்பிதழை வெளிப்படுத்துகின்றன.']],
   [['Our Nikah','எங்கள் நிக்காஹ்'],['Ayaan & Zoya invite you to celebrate with their families.','அயான் மற்றும் ஸோயா தங்கள் குடும்பத்தினருடன் உங்களை அன்புடன் அழைக்கிறார்கள்.']]
  ]
- let current=0,target=0,frame=0,visible=false,active=-1
+ let current=0,target=0,frame=0,visible=false,active=-1,lastPaint=-Infinity
  const clamp=x=>Math.max(0,Math.min(1,x))
  const smooth=(x,a,b)=>{let n=clamp((x-a)/(b-a));return n*n*n*(n*(n*6-15)+10)}
  function labels(){
@@ -62,8 +62,10 @@
   const range=Math.max(1,bounds.height-view.offsetHeight)
   target=clamp(-bounds.top/range)
  }
- function animate(){
+ function animate(time){
   frame=0
+  if(lightMode.matches && time-lastPaint<32){frame=requestAnimationFrame(animate);return}
+  lastPaint=time
   if(!visible||section.hidden)return
   measure()
   if(motionPreference.matches){current=1;draw(1);return}

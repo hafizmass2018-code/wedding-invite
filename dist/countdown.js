@@ -82,8 +82,8 @@
   if((visible||dialog.open)&&!document.hidden&&now<deadline)timerId=setTimeout(()=>update(false),1008-now%1000)
  }
  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update()}).observe(host)
- $('.expandClock').onclick=()=>{dialog.showModal();update()}
- $('#closeClock').onclick=()=>dialog.close()
+ $('.expandClock').onclick=()=>{window.inviteSound?.tap();dialog.showModal();update()}
+ $('#closeClock').onclick=()=>{window.inviteSound?.tap();dialog.close()}
  dialog.addEventListener('close',()=>update())
  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()})
  all('nav button').forEach(b=>b.addEventListener('click',()=>update()))

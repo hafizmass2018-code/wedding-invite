@@ -1,6 +1,6 @@
 # Ayaan & Zoya Nikah Invitation
 
-A responsive, static wedding invitation with an envelope opening, scratch-to-reveal names and date, cinematic scroll scenes, a framed sample couple portrait, an English and Tamil wedding poem, countdown, map, calendar and downloadable cards.
+A responsive, static wedding invitation with a tap-to-open 3D heart, scratch-to-reveal names and date, cinematic scroll scenes, a framed sample couple portrait, an English and Tamil wedding poem, countdown, map, calendar and downloadable cards.
 
 ## Run locally
 
@@ -12,6 +12,14 @@ npm run dev
 ```
 
 Open http://127.0.0.1:5173. Use `PORT=3000 npm run dev` for a different port. No API keys or paid services are required.
+
+## Gallery contact
+
+The public Wedding Gift Gallery phone number is generated from
+`WEDDING_GIFT_GALLERY_PHONE` in the environment or the matching labelled line in
+the local `.env` file when running `npm run build`. Only the public phone
+number is written to `dist/contact-data.js`. Deployments without an environment
+override use that checked-in public number. Keep `.env` private.
 
 ## Deploy to Vercel
 
@@ -34,6 +42,8 @@ Replace `dist/couple-portrait.webp` with your own image using the same filename.
 - `dist/countdown.js`, `dist/cinema.js` and `dist/signature.js` contain the countdown, invitation film and printable card logic.
 
 Run `npm test` to check JavaScript syntax and required assets. The project has no runtime dependencies. Font licenses are in `dist/*.txt`.
+
+Run `npm run test:browser` to verify the heart, scratch reveals, responsive layouts and reduced-motion flow. The test uses Edge or Chrome. Set `CHROME_PATH` to the browser executable if needed.
 
 ## Edit the wedding poem
 

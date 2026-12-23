@@ -1,0 +1,164 @@
+/* The heart opens over the invitation after activation. */
+html.intro-active,
+html.intro-active body { overflow: hidden; }
+
+html.intro-active:not(.intro-opening) main,
+html.intro-active:not(.intro-opening) .topControls { visibility: hidden; }
+
+#heartIntro { display: none; }
+.intro-active #heartIntro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: max(22px, env(safe-area-inset-top)) 18px max(54px, env(safe-area-inset-bottom));
+  background: transparent;
+  color: #681a31;
+  opacity: 1;
+  transition: opacity .55s ease;
+}
+.intro-active #heartIntro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 42%, #fff 0%, #fff9f1 53%, #edddca 100%);
+  transition: opacity .85s ease;
+}
+.intro-opening #heartIntro::before { opacity: 0; }
+.intro-content, .intro-skip { position: relative; z-index: 1; }
+.intro-active.intro-exit #heartIntro { opacity: 0; pointer-events: none; }
+.intro-content { display: grid; justify-items: center; text-align: center; }
+.intro-kicker {
+  margin: 0;
+  color: #87632e;
+  font: 600 11px/1.5 Arial, sans-serif;
+  letter-spacing: .23em;
+  text-transform: uppercase;
+}
+.intro-names {
+  margin: 0;
+  font: 400 clamp(35px, 7vw, 64px)/1.12 C, Georgia, serif;
+  letter-spacing: -.035em;
+}
+.intro-names span { color: #a77a39; font-style: italic; }
+.intro-heart {
+  position: relative;
+  width: min(75vw, 390px, 52svh);
+  aspect-ratio: 1;
+  margin: 12px auto 8px;
+  perspective: 1100px;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  animation: heart-arrive .75s cubic-bezier(.2,.75,.25,1) both;
+}
+.intro-heart:focus-visible { outline: 2px solid #9b7135; outline-offset: 5px; border-radius: 48%; }
+.intro-prompt {
+  margin: 10px 0 0;
+  font: 600 13px/1.5 Arial, sans-serif;
+  letter-spacing: .04em;
+  color: #79552e;
+}
+.heart-aura {
+  position: absolute;
+  inset: 3%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #e9b65d35, #f4dca51c 48%, transparent 72%);
+  transition: transform 1.2s ease, opacity 1s ease;
+}
+.heart-shadow {
+  position: absolute;
+  bottom: 2%; left: 17%; width: 66%; height: 7%;
+  border-radius: 50%;
+  background: #703b2c26;
+  filter: blur(12px);
+  transition: opacity .7s ease, transform .9s ease;
+}
+.heart-doors { position: absolute; inset: 0; transform-style: preserve-3d; }
+.heart-door {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+.heart-door.left { left: 0; transform-origin: left center; }
+.heart-door.right { right: 0; transform-origin: right center; }
+.heart-door img {
+  position: absolute;
+  top: 0; left: 0;
+  width: 200%; height: 100%;
+  max-width: none;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+}
+.heart-door.right img { left: -100%; }
+.heart-door::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, #f0ca7f, #87551e 65%, #c59348);
+  mask: url(heart-enamel.webp) left center / 200% 100% no-repeat;
+  transform: translate(2px, 3px);
+}
+.heart-door.right::before { mask-position: right center; transform: translate(-2px, 3px); }
+.heart-fallback { display: none; position: absolute; inset: 5%; width: 90%; height: 90%; }
+.heart-image-fallback .heart-doors,
+.heart-image-loading .heart-doors { display: none; }
+.heart-image-fallback .heart-fallback,
+.heart-image-loading .heart-fallback { display: block; }
+.intro-opening .heart-fallback { animation: fallback-open 1.15s ease-in both; }
+.intro-opening .heart-door.left { animation: heart-left 1.2s cubic-bezier(.55,0,.2,1) both; }
+.intro-opening .heart-door.right { animation: heart-right 1.2s cubic-bezier(.55,0,.2,1) both; }
+.intro-opening .heart-aura { transform: scale(1.6); }
+.intro-opening .heart-shadow { opacity: 0; transform: scaleX(1.3); }
+.intro-opening .intro-names,
+.intro-opening .intro-kicker,
+.intro-opening .intro-prompt { opacity: 0; transition: opacity .25s ease; }
+.intro-skip {
+  position: absolute;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid #a9814766;
+  border-radius: 30px;
+  background: #fffaf2cc;
+  color: #6b4328;
+  font: 600 12px/1.4 Arial, sans-serif;
+  cursor: pointer;
+}
+.intro-skip:focus-visible { outline: 2px solid #87632e; outline-offset: 3px; }
+@keyframes heart-arrive {
+  from { opacity: 0; transform: translateY(10px) scale(.92); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes heart-left {
+  0% { transform: rotateY(0) translateZ(0); opacity: 1; }
+  35% { transform: rotateY(-42deg) translateZ(8px); opacity: 1; }
+  75% { opacity: 1; }
+  100% { transform: translateX(-12%) rotateY(-110deg) translateZ(0); opacity: 0; }
+}
+@keyframes heart-right {
+  0% { transform: rotateY(0) translateZ(0); opacity: 1; }
+  35% { transform: rotateY(42deg) translateZ(8px); opacity: 1; }
+  75% { opacity: 1; }
+  100% { transform: translateX(12%) rotateY(110deg) translateZ(0); opacity: 0; }
+}
+@keyframes fallback-open {
+  to { transform: scale(1.3) rotateY(65deg); opacity: 0; }
+}
+@media (max-height: 480px) {
+  .intro-heart { width: min(60vw, 48svh, 220px); margin: 4px auto; }
+  .intro-names { font-size: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #heartIntro, #heartIntro * { animation: none !important; transition: none !important; }
+}

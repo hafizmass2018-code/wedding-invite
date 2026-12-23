@@ -1,0 +1,78 @@
+/* Small screens are the default. Reserve expensive depth effects for larger screens. */
+html { -webkit-text-size-adjust: 100%; }
+body { min-width: 0; }
+img { max-width: 100%; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible { outline-offset: 4px; }
+
+#ending .credit {
+  margin: 32px auto 0;
+  padding: 22px 8px 0;
+  border-top: 1px solid #ebce9445;
+  color: #f2dfbd;
+}
+#ending .credit span {
+  margin: 0 0 4px;
+  font: 500 12px/1.5 Arial, sans-serif;
+  letter-spacing: .04em;
+  text-transform: none;
+}
+#ending .credit strong {
+  display: block;
+  font: 600 18px/1.5 Arial, sans-serif;
+  color: #fff0d1;
+  transform: none;
+}
+#ending .credit p { margin: 6px 0; font: 14px/1.5 Arial, sans-serif; }
+#galleryPhone:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 4px 10px;
+  color: #ffe1a7;
+  font: 500 15px/1.4 Arial, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Only paint simple, compositor-friendly transitions as content enters. */
+.scroll-ready {
+  transition: opacity .55s ease-out, transform .55s cubic-bezier(.2,.7,.2,1);
+}
+.scroll-ready.scroll-pending {
+  opacity: .7;
+  transform: translate3d(0, 12px, 0);
+}
+.scroll-ready:focus-within { opacity: 1; transform: none; }
+.journey .sticky { padding-inline: 12px; }
+.journey .sticky h2 { text-wrap: balance; }
+.journey #scene { max-width: 100%; }
+
+@media (max-width: 600px) {
+  #details { padding-inline: 10px; }
+  #details section:not(.journey), #details footer { padding-inline: 5%; }
+  #details .portraitChapter:not(.journey) { padding-inline: 0; }
+  #details .journey { height: 140svh; }
+  .journey .sticky { min-height: 100svh; padding-block: 40px 16px; }
+  .journey #scene { width: min(88%, 39svh, 370px); }
+  .intro-heart { width: min(76vw, 390px, 48svh); }
+  .heart-shadow { filter: none; opacity: .6; }
+  .heart-door { will-change: auto; }
+  .heart-aura { transition: opacity .6s ease; }
+  .portraitLight, .cineAtmos:after { mix-blend-mode: normal; }
+  .venueMarker { filter: none; }
+  #details .journey #scene { filter: none; }
+  .scroll-ready { transition-duration: .4s; }
+  .scroll-ready.scroll-pending { transform: translate3d(0, 8px, 0); }
+}
+@media (max-height: 500px) {
+  #details .journey { height: auto; }
+  .journey .sticky { position: relative; min-height: 0; padding-block: 26px; }
+  .journey #scene { width: min(70%, 290px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-ready, .scroll-ready.scroll-pending { opacity: 1; transform: none; transition: none; }
+  #details .journey { height: auto; }
+  .journey .sticky { position: relative; min-height: 0; padding-block: 28px; }
+}

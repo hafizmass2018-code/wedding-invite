@@ -7,13 +7,15 @@
   const properties = ['--portrait-rx', '--portrait-ry', '--portrait-scale', '--portrait-y',
     '--portrait-side', '--portrait-bottom', '--portrait-glint', '--portrait-light'];
   let visible = false;
-  let frame = 0;
+  let frame = 0, lastPaint = -Infinity;
   const clamp = n => Math.max(0, Math.min(1, n));
   const smooth = n => n * n * (3 - 2 * n);
   const set = (name, value) => chapter.style.setProperty(name, value);
 
-  function draw() {
+  function draw(time) {
     frame = 0;
+    if (small.matches && time - lastPaint < 32) { frame = requestAnimationFrame(draw); return; }
+    lastPaint = time;
     if (!visible || reduced.matches) return;
     const rect = chapter.getBoundingClientRect();
     const height = window.innerHeight;

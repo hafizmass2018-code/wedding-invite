@@ -80,11 +80,11 @@ function prayer(){
  all('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===intention)))
  if(!reduced)el.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:400})
 }
-all('[data-kind]').forEach(b=>b.onclick=()=>{intention=b.dataset.kind;prayer()})
+all('[data-kind]').forEach(b=>b.onclick=()=>{intention=b.dataset.kind;window.inviteSound?.tap();prayer()})
 $('#copyPrayer').onclick=async()=>{
  const el=$('#intention')
- try{await navigator.clipboard.writeText(el.textContent);$('#copyPrayer').textContent=t('copied')}
- catch{const selection=window.getSelection(),r=document.createRange();r.selectNodeContents(el);selection.removeAllRanges();selection.addRange(r);if(document.execCommand('copy'))$('#copyPrayer').textContent=t('copied')}
+ try{await navigator.clipboard.writeText(el.textContent);$('#copyPrayer').textContent=t('copied');window.inviteSound?.copy()}
+ catch{const selection=window.getSelection(),r=document.createRange();r.selectNodeContents(el);selection.removeAllRanges();selection.addRange(r);if(document.execCommand('copy')){$('#copyPrayer').textContent=t('copied');window.inviteSound?.copy()}}
 }
 function render(){
  $('#couplePhoto').alt=t('portraitAlt')
@@ -149,48 +149,86 @@ function paint(el,i){
  ctx.font=lang?'42px T':'66px C';ctx.fillText(t('scratch'),350,244,622)
  ctx.font=lang?'27px T':'26px Arial';ctx.fillText(t(i?'day':'names'),350,327)
  ctx.globalCompositeOperation='destination-out';ctx.lineWidth=98;ctx.lineCap='round'
+ el.dispatchEvent(new Event('repaintfoil'))
 }
+const revealFoils=[]
 all('canvas').forEach((el,i)=>{
- let prev=null,covered=0
+ let prev=null,covered=0,strokes=new Path2D()
  const cols=28,rows=18,grid=new Uint8Array(cols*rows)
  const btn=$(i?'#skipDate':'#skip')
- function reveal(){
+ function reveal(silent=false){
   if(el.done)return
-  el.done=true;sparkle(el);el.style.opacity=0;el.style.pointerEvents='none'
+  el.done=true
+  if(silent!==true){window.inviteSound?.reveal();sparkle(el)}
+  el.style.opacity=0;el.style.pointerEvents='none'
   el.previousElementSibling.removeAttribute('aria-hidden');btn.hidden=true
   if(i){$('#counter').hidden=false;return}
   document.title='Ayaan & Zoya | Sample Nikah Invitation'
   $('article').classList.add('revealed');$('#extra').hidden=false
-  $('#details').hidden=false;$('.hint[href]').hidden=false;motion()
+  $('#details').hidden=false;$('.hint[href]').hidden=false
  }
  function scratch(e){
   if(el.done)return
   const box=el.getBoundingClientRect(),x=(e.clientX-box.left)*700/box.width,y=(e.clientY-box.top)*450/box.height
   const ctx=el.getContext('2d')
   const [px,py]=prev||[x+.1,y]
+  const moveDist=Math.hypot(x-px,y-py)
+  if(prev)window.inviteSound?.scratch(moveDist)
   ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(x,y);ctx.stroke()
-  const steps=Math.max(1,Math.ceil(Math.hypot(x-px,y-py)/20))
+  strokes.moveTo(px,py);strokes.lineTo(x,y)
+  const steps=Math.max(1,Math.ceil(moveDist/20))
   for(let s=1;s<=steps;s++){
    const sx=px+(x-px)*s/steps,sy=py+(y-py)*s/steps
    const cx=Math.floor(sx/25),cy=Math.floor(sy/25)
    for(let yy=Math.max(0,cy-2);yy<Math.min(rows,cy+3);yy++)
     for(let xx=Math.max(0,cx-2);xx<Math.min(cols,cx+3);xx++){
      const k=yy*cols+xx
-     if(!grid[k]&&Math.hypot(xx*25+12.5-sx,yy*25+12.5-sy)<49){grid[k]=1;covered++}
+     const dx=xx*25+12.5-sx,dy=yy*25+12.5-sy
+     if(!grid[k]&&dx*dx+dy*dy<49*49){grid[k]=1;covered++}
     }
   }
   prev=[x,y]
   if(covered>cols*rows*.38)reveal()
  }
- el.addEventListener('scratchreset',()=>{grid.fill(0);covered=0;prev=null});
+ el.addEventListener('repaintfoil',()=>{el.getContext('2d').stroke(strokes)})
+ el.addEventListener('scratchreset',()=>{grid.fill(0);covered=0;prev=null;strokes=new Path2D()});
  el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);prev=null;scratch(e)}
  el.onpointermove=e=>{if(!el.done&&el.hasPointerCapture(e.pointerId))scratch(e)}
  el.onpointerup=el.onpointercancel=()=>{prev=null}
- btn.onclick=reveal
+ btn.onclick=()=>reveal()
+ revealFoils.push(()=>reveal(true))
 })
+// Opening the heart exposes the foil. Each foil stays in place until scratched or skipped.
+function resetFoils(){
+ $('article').classList.remove('revealed')
+ $('#invitation').hidden=$('#details').hidden=$('#extra').hidden=$('#counter').hidden=$('.hint[href]').hidden=true
+ $('#skip').hidden=$('#skipDate').hidden=false
+ all('canvas').forEach((el,i)=>{
+  el.done=false;el.style.cssText=''
+  el.dispatchEvent(new Event('scratchreset'))
+  el.previousElementSibling.setAttribute('aria-hidden','true')
+  paint(el,i)
+ })
+}
+window.invitationEntry={
+ show(){
+  opened=true
+  $('#stage').classList.remove('opening')
+  $('#wrap').hidden=true;$('#wrap').inert=false
+  $('#invitation').hidden=false;$('#invitation').inert=false
+ },
+ revealAll(){this.show();revealFoils.forEach(reveal=>reveal())},
+ reset(){
+  opened=false;said=false;$('#gift').hidden=true;$('#ameen').textContent=t('say')
+  resetFoils()
+  $('#wrap').hidden=false;$('#wrap').inert=false
+  render()
+ }
+}
 async function openCard(){
  if(opened)return
  opened=true
+ window.inviteSound?.open(matchMedia('(pointer:coarse)').matches?1850:2300)
  const stage=$('#stage'),wrap=$('#wrap'),card=$('article'),inv=$('#invitation')
  stage.classList.add('opening')
  wrap.inert=true;inv.inert=true;inv.hidden=false
@@ -203,30 +241,20 @@ async function openCard(){
  }
 }
 $('#tap').onclick=$('#env').onclick=openCard
-all('nav button').forEach((el,i)=>el.onclick=()=>{lang=i;render()})
-$('#ameen').onclick=()=>{said=true;$('#ameen').textContent=t('said');sparkle($('#ameen'));makeGift()}
+all('nav button').forEach((el,i)=>el.onclick=()=>{lang=i;if(lang)document.fonts.load('44px T');window.inviteSound?.tap();window.inviteSound?.updateLabel?.();render()})
+$('#ameen').onclick=()=>{said=true;window.inviteSound?.ameen();$('#ameen').textContent=t('said');sparkle($('#ameen'));makeGift()}
 $('#again').onclick=()=>{
+ if(window.heartIntro?.replay){window.heartIntro.replay();return}
+ window.inviteSound?.replay()
  $('article').classList.remove('revealed');window.scrollTo(0,0);opened=false;said=false;$('#gift').hidden=true;document.title='Ayaan & Zoya | Sample Nikah Invitation'
  $('#wrap').hidden=false;$('#invitation').hidden=$('#details').hidden=$('#extra').hidden=$('#counter').hidden=$('.hint[href]').hidden=true
  all('canvas').forEach(el=>{el.done=false;el.style='';el.dispatchEvent(new Event('scratchreset'));el.previousElementSibling.setAttribute('aria-hidden','true')})
  $('#skip').hidden=$('#skipDate').hidden=false;render()
 }
-let journeyVisible=false,motionFrame=0
-const journeyObserver=new IntersectionObserver(([entry])=>{journeyVisible=entry.isIntersecting},{rootMargin:'80px'})
-journeyObserver.observe($('.journey'))
-function motion(){
- if(motionFrame||$('#details').hidden||!journeyVisible||reduced||matchMedia('(pointer:coarse)').matches)return
- motionFrame=requestAnimationFrame(()=>{
-  motionFrame=0
-  const r=$('.journey').getBoundingClientRect(),gap=Math.max(0,Math.min(1,(r.top+innerHeight*.56)/innerHeight))*100
-  $('#him').setAttribute('transform','translate('+(-gap)+' 0)');$('#her').setAttribute('transform','translate('+gap+' 0)')
- })
-}
-window.addEventListener('scroll',motion,{passive:true})
 const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}))
 all('#details>*').forEach(el=>obs.observe(el))
 $('.hint[href]').onclick=e=>{e.preventDefault();$('#details').scrollIntoView({behavior:reduced?'instant':'smooth'})}
-render();Promise.all([document.fonts.load('44px T'),document.fonts.load('66px C')]).then(()=>{if(!opened)render()})
+render();document.fonts.load('66px C').then(()=>all('canvas').forEach((el,i)=>{if(!el.done)paint(el,i)}))
 async function makeGift(){
  await Promise.all(['120px S','46px C','40px T'].map(f=>document.fonts.load(f)))
  if(!said)return
