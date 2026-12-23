@@ -211,7 +211,12 @@ function resetFoils(){
  })
 }
 window.invitationEntry={
- openGift(){return openCard()},
+ showGift(){
+  opened=false
+  $('#stage').classList.remove('opening')
+  $('#invitation').hidden=true;$('#invitation').inert=false
+  $('#wrap').hidden=false;$('#wrap').inert=false
+ },
  show(){
   opened=true
   $('#stage').classList.remove('opening')
@@ -235,6 +240,9 @@ async function openCard(){
  wrap.inert=true;inv.inert=true;inv.hidden=false
  try{
   if(!reduced)await unfoldInvitation(card)
+ }catch(error){
+  // The invitation must remain usable if the animation cannot run.
+  console.warn('Envelope animation unavailable',error)
  }finally{
   inv.prepend(card)
   wrap.hidden=true;wrap.inert=false;stage.classList.remove('opening')

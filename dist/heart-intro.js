@@ -14,10 +14,9 @@
     timers.forEach(clearTimeout);
     timers = [];
   }
-  function finish(playGift = false) {
+  function finish(showGift = true) {
     const moveFocus = opening;
     clearTimers();
-    clearTimeout(window.heartIntroWatchdog);
     opening = active = false;
     if (images.every(img => img.complete && img.naturalWidth > 0)) {
       intro?.classList.remove('heart-image-loading');
@@ -26,21 +25,18 @@
     intro?.setAttribute('aria-hidden', 'true');
     main?.removeAttribute('inert');
     controls?.removeAttribute('inert');
-    if (playGift && window.invitationEntry?.openGift) {
-      window.invitationEntry.openGift().catch(() => window.invitationEntry.show());
-    } else {
-      window.invitationEntry?.show();
-      if (moveFocus) document.querySelector('#invitation article')?.focus({preventScroll: true});
+    // The envelope stays sealed until its own button is activated.
+    if (showGift) {
+      window.invitationEntry?.showGift();
+      if (moveFocus) document.getElementById('env')?.focus({preventScroll: true});
     }
   }
   function present(replay = false) {
     clearTimers();
     if (!intro || !heart || !window.invitationEntry) {
-      clearTimeout(window.heartIntroWatchdog);
       root.classList.remove('intro-active');
       return;
     }
-    clearTimeout(window.heartIntroWatchdog);
     opening = false;
     if (replay) {
       window.invitationEntry.reset();
@@ -53,6 +49,7 @@
     controls?.setAttribute('inert', '');
     active = true;
     heart.disabled = false;
+    if (skip) skip.disabled = false;
     if (replay) heart.focus({preventScroll: true});
   }
   function open() {
@@ -64,7 +61,7 @@
     // Reduced motion still requires the visitor to activate the heart.
     if (motion.matches || document.hidden) { finish(); return; }
     timers.push(setTimeout(() => root.classList.add('intro-exit'), 1050));
-    timers.push(setTimeout(() => finish(true), 1550));
+    timers.push(setTimeout(() => finish(), 1550));
   }
   if (intro) {
     intro.classList.add('heart-image-loading');
@@ -88,7 +85,7 @@
   skip?.addEventListener('click', () => {
     if (!active || opening) return;
     finish();
-    document.querySelector('#invitation article')?.focus({preventScroll: true});
+    document.getElementById('env')?.focus({preventScroll: true});
   });
   motion.addEventListener('change', () => { if (motion.matches && opening) finish(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden && opening) finish(); });
@@ -100,8 +97,8 @@
     try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch {}
   }
   if (target && window.invitationEntry) {
+    finish(false);
     window.invitationEntry.revealAll();
-    finish();
     requestAnimationFrame(() => target.scrollIntoView());
   } else present();
 })();

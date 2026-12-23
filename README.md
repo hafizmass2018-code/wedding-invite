@@ -2,6 +2,8 @@
 
 A responsive, static wedding invitation with a tap-to-open 3D heart, scratch-to-reveal names and date, cinematic scroll scenes, a framed sample couple portrait, an English and Tamil wedding poem, countdown, map, calendar and downloadable cards.
 
+The heart opens the sealed gift. Tap the gift seal to play the envelope animation and reveal the first scratch card. Both screens wait for a tap, and reduced-motion mode keeps the same steps without the opening animations. Skip intro goes directly to the sealed gift.
+
 ## Run locally
 
 Install Node.js 20 or later, then run
@@ -43,7 +45,7 @@ Replace `dist/couple-portrait.webp` with your own image using the same filename.
 
 Run `npm test` to check JavaScript syntax and required assets. The project has no runtime dependencies. Font licenses are in `dist/*.txt`.
 
-Run `npm run test:browser` to verify the heart, scratch reveals, responsive layouts and reduced-motion flow. The test uses Edge or Chrome. Set `CHROME_PATH` to the browser executable if needed.
+Run `npm run test:browser` to verify the manual opening steps, seal proportions, scratch reveals, responsive layouts and reduced-motion flow. The test uses Edge or Chrome. Set `CHROME_PATH` to the browser executable if needed.
 
 ## Edit the wedding poem
 

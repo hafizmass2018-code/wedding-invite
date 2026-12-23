@@ -5,6 +5,14 @@ img { max-width: 100%; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button:focus-visible, a:focus-visible { outline-offset: 4px; }
 
+/* Keep the sealed gift level and fully visible until it is opened. */
+#stage:not(.opening) #env { transform: none; }
+#seal img { display: block; height: auto; aspect-ratio: 1; }
+#stage:not(.opening) #seal img,
+#stage:not(.opening) #env:hover #seal img { transform: none; transition: none; }
+#stage:not(.opening) #seal:after { display: none; }
+#staticFallback { grid-area: 1 / 1; padding: 24px; text-align: center; color: #59182a; }
+
 #ending .credit {
   margin: 32px auto 0;
   padding: 22px 8px 0;

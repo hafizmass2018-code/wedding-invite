@@ -75,6 +75,21 @@ try {
     const {data} = await call('Page.captureScreenshot', {format:'png'});
     await writeFile(join(process.env.NIKAH_QA_DIR, name+'.png'), Buffer.from(data,'base64'));
   }
+  async function activate(selector, mobile) {
+    const rect = await evaluate(`(() => {
+      const el=document.querySelector(${JSON.stringify(selector)});
+      el.scrollIntoView({block:'center',behavior:'instant'});
+      const r=el.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height};
+    })()`);
+    const x=rect.x+rect.w/2,y=rect.y+rect.h/2;
+    if (mobile) {
+      await call('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+      await call('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+    } else {
+      await call('Input.dispatchMouseEvent',{type:'mousePressed',x,y,button:'left',clickCount:1});
+      await call('Input.dispatchMouseEvent',{type:'mouseReleased',x,y,button:'left',clickCount:1});
+    }
+  }
   async function scratchWithTouch(selector, checkRepaint = false) {
     const box = await evaluate(`(() => {
       const el=document.querySelector(${JSON.stringify(selector)});
@@ -114,7 +129,8 @@ try {
     assert.equal(await evaluate(`document.documentElement.classList.contains('intro-active') && !document.querySelector('#openHeart').disabled && document.querySelector('#invitation').hidden`), true, 'Heart waits for activation');
     if (width === 390) await screenshot('390-heart');
     if (width === 320) {
-      await wait(2700);
+      // Stay on the first screen beyond the old slow-load watchdog.
+      await wait(9000);
       assert.equal(await evaluate(`document.documentElement.classList.contains('intro-active') && !document.documentElement.classList.contains('intro-opening')`), true, 'Heart must not open automatically');
     }
     const rect = await evaluate(`(() => {const r=document.querySelector('#openHeart').getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}})()`);
@@ -132,7 +148,25 @@ try {
       await wait(350);
       await screenshot('390-heart-opening');
     }
-    await until(() => evaluate(`document.querySelector('#stage').classList.contains('opening')`), 'gift opening');
+    await until(() => evaluate(`!document.documentElement.classList.contains('intro-active') && !document.querySelector('#wrap').hidden`), 'sealed gift');
+    if (width === 320 || width === 390) await wait(2800);
+    assert.equal(await evaluate(`(() => {
+      const stage=document.querySelector('#stage'),seal=document.querySelector('#seal img');
+      return !stage.classList.contains('opening') && document.querySelector('#invitation').hidden &&
+        getComputedStyle(seal).transform==='none' && getComputedStyle(document.querySelector('#env')).transform==='none';
+    })()`),true,'Gift stays closed and front-facing until tapped');
+    const sealSize=await evaluate(`(() => {
+      const s=document.querySelector('#seal img').getBoundingClientRect();
+      const e=document.querySelector('#env').getBoundingClientRect();
+      return {width:s.width,height:s.height,ratio:s.width/s.height,
+        relative:s.width/e.width,dx:s.x+s.width/2-e.x-e.width/2,dy:s.y+s.height/2-e.y-e.height/2};
+    })()`);
+    assert.ok(Math.abs(sealSize.ratio-1)<.02 && sealSize.relative>.15 && sealSize.relative<.3 &&
+      Math.abs(sealSize.dx)<2 && Math.abs(sealSize.dy)<2,
+      'Seal keeps its natural proportions at '+width+' '+JSON.stringify(sealSize));
+    if (width === 390) await screenshot('390-sealed-gift');
+    await activate('#env',mobile);
+    await until(() => evaluate(`document.querySelector('#stage').classList.contains('opening') || document.querySelector('#wrap').hidden`), 'gift opening after tap');
     if (width === 390) await screenshot('390-gift-opening');
     await until(() => evaluate(`!document.documentElement.classList.contains('intro-active') && !document.querySelector('#stage').classList.contains('opening') && document.querySelector('#wrap').hidden && !document.querySelector('#invitation').hidden`), 'invitation card');
     if (width === 390) await screenshot('390-first-foil');
@@ -185,6 +219,8 @@ try {
   await until(() => evaluate(`location.search === '?test=reduced' && typeof window.heartIntro?.replay === 'function' && document.readyState === 'complete'`),'reduced motion');
   assert.equal(await evaluate(`document.documentElement.classList.contains('intro-active')`),true);
   await evaluate(`document.querySelector('#openHeart').click()`);
+  assert.equal(await evaluate(`!document.documentElement.classList.contains('intro-active') && !document.querySelector('#wrap').hidden && document.querySelector('#invitation').hidden`),true,'Reduced motion keeps gift sealed');
+  await evaluate(`document.querySelector('#env').click()`);
   assert.equal(await evaluate(`!document.documentElement.classList.contains('intro-active') && !document.querySelector('#invitation').hidden`),true);
   await call('Network.enable');
   await call('Network.setCacheDisabled',{cacheDisabled:true});
@@ -194,7 +230,20 @@ try {
   await until(() => evaluate(`location.search === '?test=missing' && typeof window.heartIntro?.replay === 'function' && document.querySelector('#heartIntro').classList.contains('heart-image-fallback')`),'fallback heart');
   assert.equal(await evaluate(`document.documentElement.classList.contains('intro-active')`),true);
   await evaluate(`document.querySelector('#openHeart').click()`);
-  await until(() => evaluate(`!document.documentElement.classList.contains('intro-active') && !document.querySelector('#invitation').hidden`),'fallback opening');
+  await until(() => evaluate(`!document.documentElement.classList.contains('intro-active') && !document.querySelector('#wrap').hidden && document.querySelector('#invitation').hidden`),'fallback sealed gift');
+  await evaluate(`document.querySelector('#env').click()`);
+  await until(() => evaluate(`!document.querySelector('#invitation').hidden && document.querySelector('#wrap').hidden`),'fallback opening');
+  await call('Network.setBlockedURLs',{urls:['*heart-intro.js*']});
+  await call('Page.navigate',{url:base+'/?test=script-fallback'});
+  await until(() => evaluate(`location.search === '?test=script-fallback' && document.readyState === 'complete' && !document.documentElement.classList.contains('intro-active')`),'script fallback');
+  assert.equal(await evaluate(`!document.querySelector('#wrap').hidden && document.querySelector('#invitation').hidden`),true,'Script fallback keeps gift sealed');
+  await call('Network.setBlockedURLs',{urls:[]});
+  await call('Page.navigate',{url:base+'/?test=skip'});
+  await until(() => evaluate(`location.search === '?test=skip' && typeof window.heartIntro?.replay === 'function'`),'skip intro');
+  await evaluate(`document.querySelector('#skipIntro').click()`);
+  assert.equal(await evaluate(`!document.querySelector('#wrap').hidden && document.querySelector('#invitation').hidden`),true,'Skip intro leaves gift sealed');
+  await call('Page.navigate',{url:base+'/?test=deep-link#details'});
+  await until(() => evaluate(`location.search === '?test=deep-link' && !document.querySelector('#details').hidden && document.querySelector('#invitation canvas').done`),'direct section link');
   assert.deepEqual(errors, [], 'Unexpected browser errors');
   console.log('Reduced motion and missing-image fallback verified');
 } catch (error) {

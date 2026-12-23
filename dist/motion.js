@@ -15,30 +15,9 @@ flap.insertAdjacentHTML('beforeend','<span aria-hidden="true" class="lining">'+s
 const ease=x=>x*x*x*(x*(6*x-15)+10)
 const progress=(time,start,end)=>ease(Math.min(1,Math.max(0,(time-start)/(end-start))))
 const pose=(x,y,z,rx,ry,rz)=>`translate3d(${x}px,${y}px,${z}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg)`
-let ax=0,ay=0,tx=0,ty=0,tiltFrame
-function tilt(){
- tiltFrame=0
- if(opened)return
- ax+=(tx-ax)*.14;ay+=(ty-ay)*.14
- const still=Math.abs(tx-ax)+Math.abs(ty-ay)<.025
- envelope.style.transform=still&&!tx&&!ty?'':pose(0,0,0,ax,ay,0)
- if(!still)tiltFrame=requestAnimationFrame(tilt)
-}
-function target(x,y){
- if(opened||reduced)return
- tx=x;ty=y
- if(!tiltFrame)tiltFrame=requestAnimationFrame(tilt)
-}
-envelope.addEventListener('pointermove',e=>{
- if(e.pointerType!=='mouse'||opened||reduced)return
- const r=envelope.getBoundingClientRect()
- target(8*(.5-(e.clientY-r.top)/r.height),10*((e.clientX-r.left)/r.width-.5))
-})
-envelope.addEventListener('pointerleave',()=>target(0,0))
 async function unfoldInvitation(card){
- const startX=ax,startY=ay
- ax=ay=tx=ty=0
- cancelAnimationFrame(tiltFrame);tiltFrame=0
+ // Keep the closed envelope facing the visitor until it is opened.
+ const startX=0,startY=0
  envelope.style.transform='none'
  const box=envelope.getBoundingClientRect(),page=card.getBoundingClientRect()
  const dx=page.left+page.width/2-box.left-box.width/2

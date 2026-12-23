@@ -1,12 +1,13 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4e5d3"><meta name="description" content="A sample interactive Nikah invitation by Mohamed Mydeen."><title>Ayaan &amp; Zoya | Sample Nikah Invitation</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="countdown.css"><link rel="stylesheet" href="illumination.css"><link rel="stylesheet" href="reading-scroll.css"><link rel="stylesheet" href="cinema.css"><link rel="stylesheet" href="scroll-studio.css"><link rel="stylesheet" href="demo.css"><link rel="stylesheet" href="portrait.css"><link rel="preload" as="image" href="heart-enamel.webp" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="heart-intro.css"><link rel="stylesheet" href="responsive.css">
-<script>document.documentElement.classList.add('intro-active');window.heartIntroWatchdog=setTimeout(function(){document.documentElement.classList.remove('intro-active','intro-opening','intro-exit');},8000)</script>
+<script>document.documentElement.classList.add('intro-active')</script>
+<noscript><style>#wrap{display:none!important}#staticFallback{display:block!important}</style></noscript>
 </head>
 <body>
 <section id="heartIntro" class="heart-image-loading" aria-label="Invitation opening" aria-hidden="true">
   <div class="intro-content">
     <p class="intro-kicker">A special invitation</p>
-    <button class="intro-heart" id="openHeart" type="button" aria-label="Open wedding invitation">
+    <button class="intro-heart" id="openHeart" type="button" aria-label="Open wedding invitation" disabled>
       <span class="heart-aura" aria-hidden="true"></span><span class="heart-shadow" aria-hidden="true"></span>
       <span class="heart-doors" aria-hidden="true">
         <span class="heart-door left"><img src="heart-enamel.webp" alt="" fetchpriority="high"></span>
@@ -23,7 +24,7 @@
     <h1 class="intro-names">Ayaan <span>&amp;</span> Zoya</h1>
     <p class="intro-prompt">Tap the heart to open</p>
   </div>
-  <button class="intro-skip" id="skipIntro" type="button">Skip intro</button>
+  <button class="intro-skip" id="skipIntro" type="button" disabled>Skip intro</button>
 </section>
 <div id="garden" aria-hidden="true"></div>
 <div class="topControls"><button id="soundToggle" type="button" aria-pressed="true" aria-label="Mute sound" title="Mute sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.8 5.5a9 9 0 0 1 0 13"/><path class="slash" d="m16 9 5 6m0-6-5 6"/></svg></button><nav aria-label="Language"><button aria-pressed="true" lang="en">EN</button><button lang="ta" aria-pressed="false">தமிழ்</button></nav></div>
@@ -36,6 +37,7 @@
 <button id="env" aria-label="Tap the seal to open"><span id="back"></span><span id="pocket"></span><span id="lid"></span><span id="seal"><img alt="" src="seal.webp" width="420" height="420" fetchpriority="high" decoding="async"></span></button>
 <button class="hint" id="tap"><span data-t="open"></span></button>
 </div>
+<div id="staticFallback" hidden><p>Sample invitation</p><h1>Ayaan &amp; Zoya</h1><p>13 March 2027 · Chennai, Tamil Nadu</p><p>We would love to have you with us.</p></div>
 <div id="invitation" hidden>
 <article tabindex="-1">
 <div id="frame" aria-hidden="true"></div>
@@ -244,4 +246,17 @@
 <a class="pill" id="wa" target="_blank" rel="noopener" data-t="share"></a><br><button id="again" data-t="again"></button><p class="demoFooter">Sample invitation · Demo only</p><div class="credit"><span>Designed &amp; developed by</span><strong>Mohamed Mydeen</strong><p>In collaboration with <b>Wedding Gift Gallery</b></p><a id="galleryPhone" hidden aria-label="Call Wedding Gift Gallery"></a></div></footer>
 </div></main>
 <dialog id="clockDialog" aria-labelledby="largeTitle"><button id="closeClock" autofocus>×</button><div id="wideFace"></div></dialog>
-<script src="contact-data.js"></script><script src="contact.js"></script><script src="art.js"></script><script src="qr.js"></script><script src="sound.js"></script><script src="invite.js"></script><script src="signature.js"></script><script src="motion.js"></script><script src="countdown.js"></script><script src="illumination.js"></script><script src="cinema.js"></script><script src="scroll-studio.js"></script><script src="journey.js"></script><script src="portrait.js"></script><script src="scroll-reveal.js"></script><script src="heart-intro.js"></script></body></html>
+<script src="contact-data.js"></script><script src="contact.js"></script><script src="art.js"></script><script src="qr.js"></script><script src="sound.js"></script><script src="invite.js"></script><script src="signature.js"></script><script src="motion.js"></script><script src="countdown.js"></script><script src="illumination.js"></script><script src="cinema.js"></script><script src="scroll-studio.js"></script><script src="journey.js"></script><script src="portrait.js"></script><script src="scroll-reveal.js"></script><script src="heart-intro.js"></script><script>
+if (typeof window.heartIntro?.replay !== 'function' || !window.invitationEntry) {
+  document.documentElement.classList.remove('intro-active','intro-opening','intro-exit');
+  document.getElementById('heartIntro').setAttribute('aria-hidden','true');
+  document.querySelector('main')?.removeAttribute('inert');
+  document.querySelector('.topControls')?.removeAttribute('inert');
+  if (window.invitationEntry) window.invitationEntry.showGift();
+  else {
+    document.getElementById('wrap').hidden = true;
+    document.getElementById('staticFallback').hidden = false;
+  }
+}
+</script>
+</body></html>
